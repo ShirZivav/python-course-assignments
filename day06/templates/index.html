@@ -29,6 +29,90 @@
       </form>
     </section>
 
+    <!-- Scientific explanations of stimulus patterns -->
+    <section class="panel">
+      <h2>🔬 Explore the Three Neuronal Activity Patterns</h2>
+
+      <p class="hint">
+        Different electrical inputs can produce different
+        patterns of neuronal activity.
+      </p>
+
+      <div class="pattern-grid">
+
+        <article class="pattern-card burst">
+          <h3>⚡ Burst</h3>
+
+          <svg viewBox="0 0 240 60"
+               role="img" aria-label="Clusters of spikes">
+            <path d="M5 50 H235" class="baseline"/>
+            <path d="M20 50 V10 M28 50 V10 M36 50 V10
+                     M100 50 V10 M108 50 V10 M116 50 V10
+                     M180 50 V10 M188 50 V10 M196 50 V10"
+                  class="spike-lines"/>
+          </svg>
+
+          <p>
+            Imagine a neuron sending several messages
+            in rapid succession, followed by a quiet period.
+          </p>
+
+          <p>
+            Strong, clustered stimulation can produce
+            groups of closely spaced spikes.
+          </p>
+        </article>
+
+        <article class="pattern-card periodic">
+          <h3>⏱️ Periodic</h3>
+
+          <svg viewBox="0 0 240 60"
+               role="img" aria-label="Regularly spaced spikes">
+            <path d="M5 50 H235" class="baseline"/>
+            <path d="M20 50 V10 M70 50 V10 M120 50 V10
+                     M170 50 V10 M220 50 V10"
+                  class="spike-lines"/>
+          </svg>
+
+          <p>
+            Imagine a neuron acting like a metronome,
+            sending signals at regular intervals.
+          </p>
+
+          <p>
+            Repeated electrical stimulation can produce
+            a rhythmic firing pattern.
+          </p>
+        </article>
+
+        <article class="pattern-card inhibited">
+          <h3>🛑 Inhibited</h3>
+
+          <svg viewBox="0 0 240 60"
+               role="img" aria-label="Reduced spike activity">
+            <path d="M5 50 H235" class="baseline"/>
+            <path d="M120 50 V10" class="spike-lines"/>
+          </svg>
+
+          <p>
+            Imagine pressing the brakes on neuronal activity.
+          </p>
+
+          <p>
+            Inhibitory input reduces the likelihood of
+            reaching the firing threshold, potentially resulting
+            in fewer spikes or no spikes at all.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="hint">
+        These illustrations are schematic examples,
+        not actual simulation results.
+      </p>
+    </section>
+
     <section class="stats">
       <div class="panel stat">
         <span>Selected pattern</span>
@@ -48,8 +132,44 @@
 
     <section class="panel plot">
       <h2>Membrane potential over time</h2>
+
       <div class="svg-container">{{ graph | safe }}</div>
-      <p class="hint">Yellow dots mark spike times. The blue/purple/orange line shows the recorded membrane voltage after reset.</p>
+
+      <p class="hint">
+        Yellow dots mark spike times. The colored line shows
+        the recorded membrane voltage, including the reset
+        following each spike.
+      </p>
+
+      <!-- Explanation of the firing threshold and reset -->
+      <div class="science-note">
+        <h3>🧠 Why doesn't the voltage cross the threshold?</h3>
+
+        <p>
+          In a biological neuron, an action potential rises above
+          the firing threshold before the membrane potential
+          decreases again.
+        </p>
+
+        <p>
+          However, this simulator uses the simplified
+          Leaky Integrate-and-Fire (LIF) model.
+          When the membrane potential reaches or exceeds -55 mV,
+          a spike is recorded and the voltage is immediately
+          reset to -70 mV.
+        </p>
+
+        <p>
+          The voltage is saved after this reset, which is why
+          the threshold crossing itself is not visible in the
+          voltage trace.
+        </p>
+
+        <p>
+          The yellow dots represent firing events rather than
+          the full biological action potential waveform.
+        </p>
+      </div>
     </section>
 
     <section class="panel">
@@ -88,17 +208,39 @@
 
     <section class="panel">
       <h2>Understanding the statistics</h2>
-      <p><strong>Firing rate:</strong> The average number of spikes per second.</p>
-      <p><strong>Mean membrane voltage:</strong> The average recorded membrane potential throughout the simulation.</p>
-      <p><strong>Mean interspike interval (ISI):</strong> The average time between consecutive spikes. At least two spikes are required.</p>
+
+      <p>
+        <strong>Firing rate:</strong>
+        The average number of spikes per second.
+      </p>
+
+      <p>
+        <strong>Mean membrane voltage:</strong>
+        The average recorded membrane potential throughout
+        the simulation.
+      </p>
+
+      <p>
+        <strong>Mean interspike interval (ISI):</strong>
+        The average time between consecutive spikes.
+        At least two spikes are required.
+      </p>
     </section>
 
     <section class="panel">
       <h2>First spike times</h2>
-      <p>{% if first_spikes %}{{ first_spikes | join(', ') }} ms{% else %}No spikes detected.{% endif %}</p>
+      <p>
+        {% if first_spikes %}
+          {{ first_spikes | join(', ') }} ms
+        {% else %}
+          No spikes detected.
+        {% endif %}
+      </p>
     </section>
 
-    <footer>Day 06 · Leaky Integrate-and-Fire model · Quantitative neuronal analysis</footer>
+    <footer>
+      Day 06 · Leaky Integrate-and-Fire model · Quantitative neuronal analysis
+    </footer>
   </main>
 </body>
 </html>

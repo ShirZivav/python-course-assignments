@@ -210,3 +210,36 @@ The code was implemented locally in VS Code. The web application was executed lo
 This project demonstrates how a scientific Python simulation can be extended into an interactive web application with quantitative neuronal activity analysis.
 
 The new statistical measures provide additional insight into neuronal firing patterns while preserving the original simulation model. Automated testing
+
+
+## Improvements Following Peer Feedback
+
+Following feedback received from a fellow student on GitHub,
+the website was extended with additional educational content.
+
+The improvements include:
+
+- A scientific explanation of why the membrane voltage does
+  not visibly cross the firing threshold in the LIF model.
+- An explanation of the immediate voltage reset and the
+  yellow markers representing spike events.
+- Three educational cards explaining the Burst, Periodic,
+  and Inhibited activity patterns.
+- Color-coded schematic illustrations and simple analogies
+  to make the scientific concepts more accessible.
+- Responsive styling for different screen sizes.
+
+The underlying simulation and statistical calculations
+were not modified.
+
+### AI Assistance Following Peer Feedback
+
+ChatGPT assisted in interpreting the peer feedback,
+explaining the scientific principles, and implementing
+the educational HTML and CSS components.
+
+The new educational cards were checked in the browser,
+and all 13 automated tests were executed successfully
+after the changes.
+
+Test result: 13 passed in 0.62 seconds.

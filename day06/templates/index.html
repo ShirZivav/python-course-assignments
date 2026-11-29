@@ -1,0 +1,104 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuron Activity Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="eyebrow">DAY 06 · NEURON ACTIVITY ANALYSIS</span>
+      <h1>🧠 Neuron Activity Simulator</h1>
+      <p>Explore how different electrical stimuli affect a neuron using the Leaky Integrate-and-Fire model.</p>
+    </header>
+
+    <section class="panel">
+      <form method="post">
+        <label for="pattern">Select a stimulus pattern</label>
+        <div class="controls">
+          <select id="pattern" name="pattern">
+            {% for pattern in patterns %}
+              <option value="{{ pattern }}" {% if pattern == name %}selected{% endif %}>{{ pattern }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">Run Simulation</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stats">
+      <div class="panel stat">
+        <span>Selected pattern</span>
+        <strong>{{ name }}</strong>
+      </div>
+
+      <div class="panel stat">
+        <span>Number of spikes</span>
+        <strong>{{ spike_count }}</strong>
+      </div>
+
+      <div class="panel stat">
+        <span>Duration</span>
+        <strong>{{ '%.1f'|format(duration_s) }} s</strong>
+      </div>
+    </section>
+
+    <section class="panel plot">
+      <h2>Membrane potential over time</h2>
+      <div class="svg-container">{{ graph | safe }}</div>
+      <p class="hint">Yellow dots mark spike times. The blue/purple/orange line shows the recorded membrane voltage after reset.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Neuronal Activity Statistics</h2>
+      <p>Quantitative measures of the selected neuron's activity.</p>
+    </section>
+
+    <section class="stats">
+      <div class="panel stat">
+        <span>Firing rate</span>
+        <strong>{{ '%.2f'|format(firing_rate) }} Hz</strong>
+      </div>
+
+      <div class="panel stat">
+        <span>Mean membrane voltage</span>
+        <strong>
+          {% if mean_voltage is not none %}
+            {{ '%.2f'|format(mean_voltage) }} mV
+          {% else %}
+            N/A
+          {% endif %}
+        </strong>
+      </div>
+
+      <div class="panel stat">
+        <span>Mean interspike interval</span>
+        <strong>
+          {% if mean_isi is not none %}
+            {{ '%.2f'|format(mean_isi) }} ms
+          {% else %}
+            N/A
+          {% endif %}
+        </strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Understanding the statistics</h2>
+      <p><strong>Firing rate:</strong> The average number of spikes per second.</p>
+      <p><strong>Mean membrane voltage:</strong> The average recorded membrane potential throughout the simulation.</p>
+      <p><strong>Mean interspike interval (ISI):</strong> The average time between consecutive spikes. At least two spikes are required.</p>
+    </section>
+
+    <section class="panel">
+      <h2>First spike times</h2>
+      <p>{% if first_spikes %}{{ first_spikes | join(', ') }} ms{% else %}No spikes detected.{% endif %}</p>
+    </section>
+
+    <footer>Day 06 · Leaky Integrate-and-Fire model · Quantitative neuronal analysis</footer>
+  </main>
+</body>
+</html>
